@@ -121,6 +121,9 @@ python tests\interaction_test.py   # клик, ввод и переключат�
 - `examples/windows_demo.py` — три готовых окна: вход, панель, настройки.
   Запуск всех по очереди или одного: `python examples\windows_demo.py dashboard`.
   `--preview` сохраняет HTML без открытия окон.
+- `examples/monochrome_demo.py` — плоское монохромное окно: чёрный,
+  тёмно-серый и белые SVG-иконки, без градиентов. Показывает, как
+  переопределить тему своим CSS.
 - `examples/showcase_demo.py` — статические превью тёмной и светлой темы.
 
 ## API
@@ -206,6 +209,23 @@ app.set_theme("light")
 app.toast("Готово", kind="success")
 app.execute_js("console.log('свой JavaScript')")  # продвинутый побег
 ```
+
+### Свой CSS
+
+Документ — обычный HTML/CSS, поэтому встроенную тему можно переопределить.
+Стиль, добавленный через `app.html`, идёт после темы и выигрывает по каскаду:
+
+```python
+app.html("""
+<style>
+  :root { --accent: #ffffff; --bg: #0a0a0b; }
+  body * { background-image: none !important; box-shadow: none !important; }
+  .vg-card { background-color: #141416 !important; border-color: #26262b !important; }
+</style>
+""")
+```
+
+Полный пример: `examples/monochrome_demo.py`.
 
 ### Жизненный цикл
 
