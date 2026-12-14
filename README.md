@@ -274,30 +274,6 @@ src/lib.rs      — PyO3-обёртка: классы App, Group, Event
   на этих ОС библиотека пока не тестировалась.
 - API `0.1.0` может меняться до стабилизации.
 
-## Публикация в GitHub
-
-Репозиторий уже инициализирован локально (ветка `main`, тег `v0.1.0`).
-Чтобы выложить его под своим аккаунтом:
-
-```powershell
-# 1. Авторизуйте GitHub CLI (или используйте git с обычным логином/токеном)
-gh auth login
-
-# 2. Создайте публичный репозиторий и отправьте код с тегом
-gh repo create visgui --public --source=. --remote=origin --push
-git push origin v0.1.0
-```
-
-После отправки тега workflow `.github/workflows/build.yml` соберёт колёса
-под Windows, macOS и Linux и опубликует GitHub Release.
-
-Без `gh`: создайте пустой репозиторий `visgui` на github.com, затем
-
-```powershell
-git remote add origin https://github.com/<ваш-логин>/visgui.git
-git push -u origin main
-git push origin v0.1.0
-```
 
 ## Лицензия
 
