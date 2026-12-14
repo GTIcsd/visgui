@@ -1,0 +1,13 @@
+/target
+/dist
+*.pyd
+*.dll
+*.so
+*.whl
+*.dylib
+__pycache__/
+*.pyc
+preview.html
+preview_light.html
+.venv/
+.maturin/

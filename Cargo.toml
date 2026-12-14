@@ -1,0 +1,23 @@
+[package]
+name = "visgui"
+version = "0.1.0"
+edition = "2021"
+description = "Beautiful desktop user interfaces for Python, powered by Rust"
+license = "MIT"
+readme = "README.md"
+
+[lib]
+name = "visgui"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.23", features = ["extension-module", "abi3-py38", "generate-import-lib"] }
+serde_json = "1"
+tao = "0.38"
+wry = "0.58"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true

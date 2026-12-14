@@ -1,0 +1,30 @@
+[build-system]
+requires = ["maturin>=1.5,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "visgui"
+version = "0.1.0"
+description = "Beautiful desktop interfaces for Python, powered by Rust"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "visGUI contributors" }]
+keywords = ["gui", "desktop", "ui", "rust", "webview", "pyo3", "webkit", "webview2"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Rust",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: Software Development :: User Interfaces",
+]
+
+[tool.maturin]
+module-name = "visgui"
+features = ["pyo3/extension-module"]
+include = ["visgui.pyi", "py.typed"]
