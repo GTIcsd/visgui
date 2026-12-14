@@ -115,6 +115,14 @@ python tests\smoke_test.py         # откроет окно и закроет �
 python tests\interaction_test.py   # клик, ввод и переключатель через IPC
 ```
 
+## Примеры
+
+- `examples/demo.py` — основное интерактивное демо.
+- `examples/windows_demo.py` — три готовых окна: вход, панель, настройки.
+  Запуск всех по очереди или одного: `python examples\windows_demo.py dashboard`.
+  `--preview` сохраняет HTML без открытия окон.
+- `examples/showcase_demo.py` — статические превью тёмной и светлой темы.
+
 ## API
 
 ### Окно
